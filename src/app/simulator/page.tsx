@@ -31,14 +31,14 @@ export const CAMERA_PRESETS: CameraPreset[] = [
 ];
 
 function HybridCar({ car, wheelColor, suspensionHeight = 0, driveState, speedRef, carSpeedRef, mileageRef, orbitRef, carGroupRef }: any) {
-  const { scene } = useGLTF(car.modelPath);
+  const { scene } = useGLTF(car.modelPath) as any;
   const [, get] = useKeyboardControls();
 
   const steering = useRef(0);
   const mileage = useRef(15420.0);
 
   useEffect(() => {
-    scene.traverse((child) => {
+    scene.traverse((child: any) => {
       if ((child as THREE.Mesh).isMesh) {
         const mesh = child as THREE.Mesh;
         if (mesh.material) {
@@ -121,7 +121,7 @@ export default function SimulatorPage() {
   const speedRef = useRef<HTMLDivElement>(null);
   const mileageRef = useRef<HTMLDivElement>(null);
   const orbitRef = useRef<any>(null);
-  const carGroupRef = useRef<THREE.Group>(null);
+  const carGroupRef = useRef<THREE.Group>(null!);
   const carSpeedRef = useRef(0);
 
   const selectedCar = CAR_MODELS.find(c => c.id === selectedCarId) || CAR_MODELS[0];
@@ -180,8 +180,8 @@ export default function SimulatorPage() {
             autoRotateSpeed={0.02 * 50} /* 0.02 speed as requested, assuming scale. Threejs default is 2.0 = 30s per orbit */
             minPolarAngle={0}
             maxPolarAngle={Math.PI / 2 - 0.05}
-            minDistance={selectedCar.minZoom || 0.5}
-            maxDistance={selectedCar.maxZoom || 20}
+            minDistance={(selectedCar as any).minZoom || 0.5}
+            maxDistance={(selectedCar as any).maxZoom || 20}
           />
 
           <Suspense fallback={null}>

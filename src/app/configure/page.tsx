@@ -122,7 +122,7 @@ export default function ConfiguratorPage() {
                 polar={[-0.1, Math.PI / 4]}
                 azimuth={[-Math.PI, Math.PI]}
               >
-                <Stage environment={envPreset as any} intensity={0.5} adjustCamera={1.5} contactShadow={{ opacity: 0.8, blur: 2 }}>
+                <Stage environment={envPreset as any} intensity={0.5} adjustCamera={1.5} shadows>
                   <CustomizableCar color={paintColor} wheelColor={selectedWheelColor} modelPath={selectedCar.modelPath} scale={selectedCar.scale} paintMaterial={selectedCar.paintMaterial} />
                 </Stage>
               </PresentationControls>

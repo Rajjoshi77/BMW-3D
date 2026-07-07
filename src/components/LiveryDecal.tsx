@@ -15,7 +15,7 @@ export function LiveryDecal({ layer, meshRef }: { layer: DecalLayer, meshRef: Re
   return <SolidDecal layer={layer} meshRef={meshRef} />;
 }
 
-function TexturedDecal({ layer, meshRef }: { layer: DecalLayer, meshRef: React.MutableRefObject<THREE.Mesh | null> }) {
+function TexturedDecal({ layer, meshRef }: { layer: DecalLayer, meshRef: React.RefObject<any> }) {
   const texture = useLoader(THREE.TextureLoader, layer.textureUrl as string);
 
   return (
@@ -49,7 +49,7 @@ function TexturedDecal({ layer, meshRef }: { layer: DecalLayer, meshRef: React.M
   );
 }
 
-function SolidDecal({ layer, meshRef }: { layer: DecalLayer, meshRef: React.MutableRefObject<THREE.Mesh | null> }) {
+function SolidDecal({ layer, meshRef }: { layer: DecalLayer, meshRef: React.RefObject<any> }) {
   return (
     <Decal
       mesh={meshRef}

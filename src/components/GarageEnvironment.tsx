@@ -2,7 +2,7 @@
 
 import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { MeshReflectorMaterial, Environment, SpotLight, RectAreaLight } from '@react-three/drei';
+import { MeshReflectorMaterial, Environment, SpotLight } from '@react-three/drei';
 import * as THREE from 'three';
 import { EffectComposer, Bloom, N8AO } from '@react-three/postprocessing';
 
